@@ -4,6 +4,16 @@ import { Link } from "react-router-dom";
 import Page from "../components/Page";
 import { siteData, members, schemes, services, works, schools, notices, mapPlaces, governmentLeadership, galleryImages } from "../data/siteData";
 
+const memberCollator = new Intl.Collator("mr");
+const getMemberCategory = (member) => {
+  if (member.role === "सरपंच") return 0;
+  if (member.role === "उपसरपंच") return 1;
+  if (member.role === "सदस्य" || member.role === "सदस्या") return 2;
+  return 3;
+};
+const getMemberFirstName = (member) =>
+  member.name.replace(/^(?:श्री\.|सौ\.|कु\.)\s*/, "").split(/\s+/)[0];
+
 export function About() {
   return (
     <Page title="ग्रामपंचायतीची माहिती" path="/about" description="ग्रुप ग्रामपंचायत कोंढाण, ता. जि. पालघर यांची प्राथमिक माहिती.">
@@ -36,40 +46,60 @@ export function About() {
 }
 
 export function Members() {
+  const sortedMembers = [...members].sort((a, b) => {
+    const categoryDifference = getMemberCategory(a) - getMemberCategory(b);
+    if (categoryDifference) return categoryDifference;
+    return memberCollator.compare(getMemberFirstName(a), getMemberFirstName(b)) ||
+      memberCollator.compare(a.name, b.name);
+  });
+  const memberGroups = [
+    { title: "सरपंच", category: 0 },
+    { title: "उपसरपंच", category: 1 },
+    { title: "ग्रामपंचायत सदस्य", category: 2 },
+    { title: "ग्रामपंचायत कर्मचारी", category: 3 }
+  ].map((group) => ({
+    ...group,
+    people: sortedMembers.filter((member) => getMemberCategory(member) === group.category)
+  }));
+
   return (
-    <Page title="पदाधिकारी" path="/members" description="ग्रुप ग्रामपंचायत कोंढाण येथील पदाधिकारी, सदस्य व कर्मचारी.">
-      <div className="member-grid">
-        {members.map((m) => (
-          <div className="member-card" key={m.id}>
-            {m.photo ? (
-              <img
-                className="member-photo"
-                src={m.photo}
-                alt={m.name}
-                onError={(e) => {
-                  e.target.style.display = "none";
-                  if (e.target.nextSibling) e.target.nextSibling.style.display = "grid";
-                }}
-              />
-            ) : null}
-            <div className="avatar" style={m.photo ? { display: "none" } : undefined}>
-              {m.name.replace(/^(श्री\.|सौ\.|कु\.)\s*/, "").slice(0, 1)}
-            </div>
-            <span className="eyebrow">{m.role}{m.ward ? ` · वॉर्ड ${m.ward}` : ""}</span>
-            <h3>{m.name}</h3>
-            {m.phone ? (
-              <a className="btn btn-outline" href={`tel:${m.phone}`}>
-                <Phone size={16} /> संपर्क {m.phone}
-              </a>
-            ) : (
-              <span className="muted">मोबाईल उपलब्ध नाही</span>
-            )}
+    <Page title="पदाधिकारी" path="/members" description="ग्रुप ग्रामपंचायत कोंढाण येथील पदाधिकारी, सदस्य व कर्मचारी">
+      {memberGroups.map(({ title, people }) => people.length > 0 && (
+        <section className="member-section" key={title} aria-labelledby={`member-group-${title}`}>
+          <h2 id={`member-group-${title}`}>{title}</h2>
+          <div className="member-grid">
+            {people.map((m) => (
+              <div className="member-card" key={m.id}>
+                {m.photo ? (
+                  <img
+                    className="member-photo"
+                    src={m.photo}
+                    alt={`${m.name} — ${m.role}`}
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                      const fallback = e.currentTarget.nextElementSibling;
+                      if (fallback) fallback.style.display = "grid";
+                    }}
+                  />
+                ) : null}
+                <div className="avatar" style={m.photo ? { display: "none" } : undefined}>
+                  {m.name.replace(/^(श्री\.|सौ\.|कु\.)\s*/, "").slice(0, 1)}
+                </div>
+                <span className="eyebrow">{m.role}{m.ward ? ` · वॉर्ड ${m.ward}` : ""}</span>
+                <h3>{m.name}</h3>
+                {m.phone ? (
+                  <a className="btn btn-outline" href={`tel:${m.phone}`}>
+                    <Phone size={16} /> संपर्क {m.phone}
+                  </a>
+                ) : (
+                  <span className="muted">मोबाईल उपलब्ध नाही</span>
+                )}
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <p className="muted" style={{ marginTop: 20, textAlign: "center", fontSize: 13 }}>
-        कमिटी फोटो: <code>public/images/members/</code> मध्ये first name नुसार (उदा. geeta.jpg, pranita.jpg, nikhil.jpg …) ठेवा.
-      </p>
+        </section>
+      ))}
     </Page>
   );
 }

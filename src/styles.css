@@ -179,10 +179,13 @@ button { cursor: pointer; }
 .notice-row .status { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: #ccfbf1; color: var(--primary-dark); }
 
 .member-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.member-section + .member-section { margin-top: 32px; }
+.member-section > h2 { margin: 0 0 16px; font-size: 1.2rem; }
 .member-card { text-align: center; }
 .member-photo {
-  width: 88px; height: 88px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px;
-  display: block; border: 3px solid var(--primary); box-shadow: 0 4px 12px rgba(13,148,136,.2);
+  display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center;
+  border-radius: 12px; margin: 0 auto 14px; border: 3px solid var(--primary);
+  box-shadow: 0 4px 12px rgba(13,148,136,.2);
 }
 .avatar {
   width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
