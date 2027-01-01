@@ -7,7 +7,7 @@ import { siteData, schemes, services, works, notices, governmentLeadership } fro
 export default function Home() {
   return (
     <>
-      <SEO title="मुख्यपृष्ठ" path="/" description="ग्रुप ग्रामपंचायत कोंढाण, ता. जि. पालघर यांचे अधिकृत नागरिक माहिती पोर्टल." />
+      <SEO title="मुख्यपृष्ठ" path="/" />
       <HeroSlider />
       <section className="quick container">
         {[
@@ -30,7 +30,8 @@ export default function Home() {
         <div className="intro-grid">
           <div className="info-card large">
             <h3>नागरिकांसाठी एकाच ठिकाणी माहिती</h3>
-            <p>ग्रामपंचायत, नागरिक सेवा, शासकीय योजना, विकासकामे, सूचना, शाळा आणि गावाशी संबंधित महत्त्वाची माहिती एका ठिकाणी उपलब्ध करून देण्यासाठी हे पोर्टल तयार केले आहे.</p>
+            <p>कोंढाण गावाची ग्रामपंचायत प्रशासनाची ओळख, नागरिक सेवा, शासकीय योजनांची प्राथमिक माहिती, नोंदवलेली विकासकामे, सूचना आणि गावातील सुविधा येथे संकलित केल्या आहेत. योजना पात्रता व अर्जाच्या अद्ययावत प्रक्रियेसाठी संबंधित कार्यालय किंवा योजनेच्या अधिकृत स्रोताकडून खात्री करा.</p>
+            <p><strong>तालुका:</strong> पालघर · <strong>जिल्हा:</strong> पालघर · <strong>राज्य:</strong> महाराष्ट्र</p>
             <div className="pill-row"><span>पालघर</span><span>महाराष्ट्र</span><span>घापशीपाडा</span></div>
           </div>
           <div className="stat-card"><Users /><strong>{siteData.population.total.toLocaleString("en-IN")}</strong><span>लोकसंख्या (२०११)</span></div>

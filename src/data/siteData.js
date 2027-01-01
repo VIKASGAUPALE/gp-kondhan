@@ -10,7 +10,7 @@ export const siteData = {
   officialPhone: "",
   address: "मु. पो. कोंढाण (घापशीपाडा), ता. जि. पालघर",
   landmark: "घापशीपाडा",
-  domain: "https://YOUR-DOMAIN.example",
+  domain: "https://gp-kondhan.vercel.app",
   mapLat: 19.80,
   mapLng: 72.85,
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Kondhan+Ghapshipada+Palghar",
@@ -48,25 +48,25 @@ export const siteData = {
 };
 
 export const members = [
-  { id: 1, role: "सरपंच", name: "सौ. गीता संजय घापशी", phone: "9673710859", ward: "खेट निवड", photo: "/images/members/geeta.jpg" },
-  { id: 2, role: "उपसरपंच", name: "सौ. प्रणीता प्रदीप ढबका", phone: "9834956980", ward: "क", photo: "/images/members/pranita.jpg" },
-  { id: 3, role: "सदस्या", name: "सौ. मनिषा नितिन धानवा", phone: "9579973108", ward: "अ", photo: "/images/members/manisha.jpg" },
-  { id: 4, role: "सदस्य", name: "श्री. विकास काशीनाथ धोदडे", phone: "7066556796", ward: "ब", photo: "/images/members/vikas.jpg" },
-  { id: 5, role: "सदस्या", name: "कु. अंकिता श्रीधर राहणे", phone: "9168563694", ward: "ब", photo: "/images/members/ankita.jpg" },
-  { id: 6, role: "सदस्य", name: "श्री. अंकुश रमेश खुलात", phone: "8788791504", ward: "क", photo: "/images/members/ankush.jpg" },
-  { id: 7, role: "सदस्या", name: "सौ. सुमित्रा सुरेश पारधी", phone: "7066615001", ward: "क", photo: "/images/members/sumitra.jpg" },
-  { id: 8, role: "सदस्या", name: "सौ. कल्पना राजू करमोडा", phone: "8390931670", ward: "ड", photo: "/images/members/kalpana.jpg" },
-  { id: 9, role: "सदस्य", name: "कु. रामदास पांडुरंग मानकर", phone: "9923738119", ward: "ड", photo: "/images/members/ramdas.jpg" },
-  { id: 10, role: "सदस्य", name: "श्री. प्रभू चंद्रा खाडम", phone: "8411079184", ward: "ड", photo: "/images/members/prabhu.jpg" },
-  { id: 11, role: "सदस्या", name: "सौ. विभूती बाळकृष्ण पाटील", phone: "9325237754", ward: "इ", photo: "/images/members/vibhuti.jpg" },
-  { id: 12, role: "सदस्या", name: "सौ. जयश्री काशिनाथ घाटाळ", phone: "9673142207", ward: "इ", photo: "/images/members/jayshri.jpg" },
-  { id: 13, role: "सदस्य", name: "श्री. संतोष शंकर भडंगे", phone: "8698416197", ward: "इ", photo: "/images/members/santosh.jpg" },
-  { id: 14, role: "ग्रामपंचायत अधिकारी", name: "श्री. निखील दयाराम चव्हाण", phone: "9561633438", ward: "", photo: "/images/members/nikhil.jpg" },
-  { id: 15, role: "लिपिक", name: "विलास सखाराम दांडेकर", phone: "9307749704", ward: "", photo: "/images/members/vilas-staff.jpg" },
-  { id: 16, role: "शिपाई", name: "काकड्या नथू सुतार", phone: "9356955841", ward: "", photo: "/images/members/kakadya.jpg" },
-  { id: 17, role: "संगणक परिचालक", name: "अजय आत्माराम कोल्हा", phone: "9545675617", ward: "", photo: "/images/members/ajay.jpg" },
-  { id: 18, role: "शिपाई", name: "प्रमोद परशुराम पाडेकर", phone: "7798087310", ward: "", photo: "/images/members/pramod.jpg" },
-  { id: 19, role: "रोजगार सहाय्यक", name: "लखन महादू गोवारी", phone: "7507083384", ward: "", photo: "/images/members/lakhan.jpg" }
+  { id: 1, role: "सरपंच", name: "सौ. गीता संजय घापशी", phone: "9673710859", ward: "खेट निवड", photo: null },
+  { id: 2, role: "उपसरपंच", name: "सौ. प्रणीता प्रदीप ढबका", phone: "9834956980", ward: "क", photo: null },
+  { id: 3, role: "सदस्या", name: "सौ. मनिषा नितिन धानवा", phone: "9579973108", ward: "अ", photo: null },
+  { id: 4, role: "सदस्य", name: "श्री. विकास काशीनाथ धोदडे", phone: "7066556796", ward: "ब", photo: null },
+  { id: 5, role: "सदस्या", name: "कु. अंकिता श्रीधर राहणे", phone: "9168563694", ward: "ब", photo: null },
+  { id: 6, role: "सदस्य", name: "श्री. अंकुश रमेश खुलात", phone: "8788791504", ward: "क", photo: null },
+  { id: 7, role: "सदस्या", name: "सौ. सुमित्रा सुरेश पारधी", phone: "7066615001", ward: "क", photo: null },
+  { id: 8, role: "सदस्या", name: "सौ. कल्पना राजू करमोडा", phone: "8390931670", ward: "ड", photo: null },
+  { id: 9, role: "सदस्य", name: "कु. रामदास पांडुरंग मानकर", phone: "9923738119", ward: "ड", photo: null },
+  { id: 10, role: "सदस्य", name: "श्री. प्रभू चंद्रा खाडम", phone: "8411079184", ward: "ड", photo: null },
+  { id: 11, role: "सदस्या", name: "सौ. विभूती बाळकृष्ण पाटील", phone: "9325237754", ward: "इ", photo: null },
+  { id: 12, role: "सदस्या", name: "सौ. जयश्री काशिनाथ घाटाळ", phone: "9673142207", ward: "इ", photo: null },
+  { id: 13, role: "सदस्य", name: "श्री. संतोष शंकर भडंगे", phone: "8698416197", ward: "इ", photo: null },
+  { id: 14, role: "ग्रामपंचायत अधिकारी", name: "श्री. निखील दयाराम चव्हाण", phone: "9561633438", ward: "", photo: null },
+  { id: 15, role: "लिपिक", name: "विलास सखाराम दांडेकर", phone: "9307749704", ward: "", photo: null },
+  { id: 16, role: "शिपाई", name: "काकड्या नथू सुतार", phone: "9356955841", ward: "", photo: null },
+  { id: 17, role: "संगणक परिचालक", name: "अजय आत्माराम कोल्हा", phone: "9545675617", ward: "", photo: null },
+  { id: 18, role: "शिपाई", name: "प्रमोद परशुराम पाडेकर", phone: "7798087310", ward: "", photo: null },
+  { id: 19, role: "रोजगार सहाय्यक", name: "लखन महादू गोवारी", phone: "7507083384", ward: "", photo: null }
 ];
 
 export const schemes = [

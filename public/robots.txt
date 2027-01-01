@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://gp-kondhan.vercel.app/sitemap.xml

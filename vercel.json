@@ -1,9 +1,19 @@
 
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/about/?$", "dest": "/about/index.html" },
+    { "src": "/members/?$", "dest": "/members/index.html" },
+    { "src": "/schemes/?$", "dest": "/schemes/index.html" },
+    { "src": "/services/?$", "dest": "/services/index.html" },
+    { "src": "/works/?$", "dest": "/works/index.html" },
+    { "src": "/notices/?$", "dest": "/notices/index.html" },
+    { "src": "/gallery/?$", "dest": "/gallery/index.html" },
+    { "src": "/dashboard/?$", "dest": "/dashboard/index.html" },
+    { "src": "/schools/?$", "dest": "/schools/index.html" },
+    { "src": "/map/?$", "dest": "/map/index.html" },
+    { "src": "/downloads/?$", "dest": "/downloads/index.html" },
+    { "src": "/contact/?$", "dest": "/contact/index.html" },
+    { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
